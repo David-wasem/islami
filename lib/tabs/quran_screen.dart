@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:islami/app_colors.dart';
 import 'package:islami/sura_card.dart';
+import 'package:islami/sura_list.dart';
+import 'package:islami/sura_list_item.dart';
 
 class QuranScreen extends StatelessWidget {
   const QuranScreen({super.key});
@@ -60,12 +62,20 @@ class QuranScreen extends StatelessWidget {
               ),
             ),
             SizedBox(height: 20.0),
-            ListView.builder(
-              scrollDirection: Axis.horizontal,
-              itemCount: suraCards.length,
-              itemBuilder: (context, index) {
-                return suraCards[index];
-              },
+            SizedBox(
+              height: 150.0,
+              child: ListView.builder(
+                scrollDirection: Axis.horizontal,
+                itemCount: arabicQuranSuras.length,
+                itemBuilder: (context, index) {
+                  return SuraCard(
+                    suraNameAr: arabicQuranSuras[index],
+                    suraNameEn: englishQuranSurahs[index],
+                    ayaNumber: int.parse(ayaNumber[index]),
+                    imageAsset: "assets/Intro_1.png",
+                  );
+                },
+              ),
             ),
             SizedBox(height: 20.0),
             Padding(
@@ -76,36 +86,31 @@ class QuranScreen extends StatelessWidget {
               ),
             ),
             SizedBox(height: 20.0),
+            SizedBox(
+              height: 150.0,
+              child: ListView.separated(
+                separatorBuilder: (context, index) => Divider(
+                  color: AppColors.primaryWhite,
+                  thickness: 1,
+                  indent: 50,
+                  endIndent: 50,
+                ),
+                padding: EdgeInsets.zero,
+                scrollDirection: Axis.vertical,
+                itemCount: arabicQuranSuras.length,
+                itemBuilder: (context, index) {
+                  return SuraListItem(
+                    index: index + 1,
+                    arabicSura: arabicQuranSuras[index],
+                    englishSura: englishQuranSurahs[index],
+                    ayaNumber: ayaNumber[index],
+                  );
+                },
+              ),
+            ),
           ],
         ),
       ),
     );
   }
 }
-
-List<SuraCard> suraCards = [
-  SuraCard(
-    suraNameAr: "الانبياء",
-    suraNameEn: "Al-Anbiya",
-    ayaNumber: 112,
-    imageAsset: "assets/Intro_2.png",
-  ),
-  SuraCard(
-    suraNameAr: "الانبياء",
-    suraNameEn: "Al-Anbiya",
-    ayaNumber: 112,
-    imageAsset: "assets/Intro_2.png",
-  ),
-  SuraCard(
-    suraNameAr: "الانبياء",
-    suraNameEn: "Al-Anbiya",
-    ayaNumber: 112,
-    imageAsset: "assets/Intro_2.png",
-  ),
-  SuraCard(
-    suraNameAr: "الانبياء",
-    suraNameEn: "Al-Anbiya",
-    ayaNumber: 112,
-    imageAsset: "assets/Intro_2.png",
-  ),
-];

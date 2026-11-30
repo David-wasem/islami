@@ -36,21 +36,21 @@ class SuraCard extends StatelessWidget {
                   suraNameEn,
                   style: TextStyle(
                     color: AppColors.primaryBlack,
-                    fontSize: 20.0,
+                    fontSize: 22.0,
                   ),
                 ),
                 Text(
                   suraNameAr,
                   style: TextStyle(
                     color: AppColors.primaryBlack,
-                    fontSize: 20.0,
+                    fontSize: 22.0,
                   ),
                 ),
                 Text(
                   "$ayaNumber Verses",
                   style: TextStyle(
                     color: AppColors.primaryBlack,
-                    fontSize: 20.0,
+                    fontSize: 14.0,
                   ),
                 ),
               ],
