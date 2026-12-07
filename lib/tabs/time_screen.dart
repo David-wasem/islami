@@ -14,7 +14,7 @@ class TimeScreen extends StatelessWidget {
           SizedBox(height: 50.0),
           SizedBox(
             width: double.infinity,
-            child: Image.asset("assets/Islami_img.png", height: 170.0),
+            child: Image.asset("assets/images/Islami_img.png", height: 170.0),
           ),
           SizedBox(height: 20.0),
           Center(

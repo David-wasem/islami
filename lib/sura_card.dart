@@ -1,16 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:islami/app_colors.dart';
+import 'package:islami/models/sura_model.dart';
 
 class SuraCard extends StatelessWidget {
-  final String suraNameAr;
-  final String suraNameEn;
-  final int ayaNumber;
+  final SuraModel suraModel;
   final String imageAsset;
   const SuraCard({
     super.key,
-    required this.suraNameAr,
-    required this.suraNameEn,
-    required this.ayaNumber,
+    required this.suraModel,
     required this.imageAsset,
   });
 
@@ -33,21 +30,21 @@ class SuraCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  suraNameEn,
+                  suraModel.englishName,
                   style: TextStyle(
                     color: AppColors.primaryBlack,
                     fontSize: 22.0,
                   ),
                 ),
                 Text(
-                  suraNameAr,
+                  suraModel.arabicName,
                   style: TextStyle(
                     color: AppColors.primaryBlack,
                     fontSize: 22.0,
                   ),
                 ),
                 Text(
-                  "$ayaNumber Verses",
+                  "${suraModel.ayaNumbers} Verses",
                   style: TextStyle(
                     color: AppColors.primaryBlack,
                     fontSize: 14.0,

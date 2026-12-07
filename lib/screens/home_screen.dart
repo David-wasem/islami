@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:islami/app_colors.dart';
 import 'package:islami/tabs/hadeth_screen.dart';
 import 'package:islami/tabs/quran_screen.dart';
+import 'package:islami/tabs/radio_screen.dart';
+import 'package:islami/tabs/sebha_screen.dart';
+import 'package:islami/tabs/time_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   static const String routeName = "Home_Screen";
@@ -19,14 +22,17 @@ class _HomeScreenState extends State<HomeScreen> {
     return Stack(
       children: [
         Image.asset(
-          "assets/Background.png",
+          "assets/images/Background.png",
           fit: BoxFit.cover,
           width: double.infinity,
           height: double.infinity,
         ),
         Scaffold (
           backgroundColor: Colors.transparent,
-          body: pages[index],
+          body: IndexedStack(
+            index: index,
+            children: pages,
+          ),
           bottomNavigationBar: BottomNavigationBar(
             items: bottomNavItems,
             type: BottomNavigationBarType.fixed,
@@ -50,11 +56,11 @@ class _HomeScreenState extends State<HomeScreen> {
 }
 
 List<BottomNavigationBarItem> bottomNavItems = [
-  buildBottomNavItem("assets/quran_icon.png", "Quran"),
-  buildBottomNavItem("assets/hadeth_icon.png", "Hadith"),
-  buildBottomNavItem("assets/sebha_icon.png", "Sebha"),
-  buildBottomNavItem("assets/radio_icon.png", "Radio"),
-  buildBottomNavItem("assets/time_icon.png", "Time"),
+  buildBottomNavItem("assets/images/quran_icon.png", "Quran"),
+  buildBottomNavItem("assets/images/hadeth_icon.png", "Hadith"),
+  buildBottomNavItem("assets/images/sebha_icon.png", "Sebha"),
+  buildBottomNavItem("assets/images/radio_icon.png", "Radio"),
+  buildBottomNavItem("assets/images/time_icon.png", "Time"),
 ];
 
 BottomNavigationBarItem buildBottomNavItem(
@@ -80,7 +86,7 @@ BottomNavigationBarItem buildBottomNavItem(
 List<Widget> pages = [
   const QuranScreen(),
   const HadethScreen(),
-  const QuranScreen(),
-  const QuranScreen(),
-  const QuranScreen(),
+  const SebhaScreen(),
+  const RadioScreen(),
+  const TimeScreen(),
 ];

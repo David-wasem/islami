@@ -1,17 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:islami/app_colors.dart';
+import 'package:islami/models/sura_model.dart';
 
 class SuraListItem extends StatelessWidget {
-  final int index;
-  final String arabicSura;
-  final String englishSura;
-  final String ayaNumber;
+  final SuraModel suraModel;
+  final void Function(SuraModel) onClick;
   const SuraListItem({
     super.key,
-    required this.index,
-    required this.arabicSura,
-    required this.englishSura,
-    required this.ayaNumber,
+    required this.suraModel,
+    required this.onClick,
   });
 
   @override
@@ -20,9 +17,9 @@ class SuraListItem extends StatelessWidget {
       leading: Stack(
         alignment: AlignmentGeometry.center,
         children: [
-          Image.asset("assets/index_logo.png", width: 52),
+          Image.asset("assets/images/index_logo.png", width: 52),
           Text(
-            "$index",
+            "${suraModel.index + 1}",
             style: TextStyle(fontSize: 18, color: AppColors.primaryWhite),
           ),
         ],
@@ -30,7 +27,7 @@ class SuraListItem extends StatelessWidget {
       title: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 8.0),
         child: Text(
-          englishSura,
+          suraModel.englishName,
           style: TextStyle(
             fontSize: 20,
             color: AppColors.primaryWhite,
@@ -41,7 +38,7 @@ class SuraListItem extends StatelessWidget {
       subtitle: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 8.0),
         child: Text(
-          "$ayaNumber Verses",
+          "${suraModel.ayaNumbers} Verses",
           style: TextStyle(fontSize: 14, color: AppColors.primaryWhite),
         ),
       ),
@@ -49,7 +46,7 @@ class SuraListItem extends StatelessWidget {
         children: [
           Expanded(
             child: Text(
-              arabicSura,
+              suraModel.arabicName,
               style: TextStyle(
                 fontSize: 20,
                 color: AppColors.primaryWhite,
@@ -60,6 +57,7 @@ class SuraListItem extends StatelessWidget {
           Expanded(child: SizedBox()),
         ],
       ),
+      onTap: () => onClick(suraModel),
     );
   }
 }

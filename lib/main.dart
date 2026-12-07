@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:islami/screens/details_screen.dart';
 import 'package:islami/screens/home_screen.dart';
 import 'package:islami/screens/intro_screen.dart';
 
@@ -16,6 +17,7 @@ class MainApp extends StatelessWidget {
       routes: {
         IntroScreen.routeName: (context) => IntroScreen(),
         HomeScreen.routeName: (context) => HomeScreen(),
+        DetailsScreen.routeName: (context) => DetailsScreen(),
       },
       initialRoute: IntroScreen.routeName,
     );

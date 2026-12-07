@@ -54,26 +54,26 @@ class IntroScreen extends StatelessWidget {
 }
 
 List<PageViewModel> pageViewModelList = [
-  CustomPageView(title: "Welcome to Islami App", image: "assets/Intro_1.png"),
+  CustomPageView(title: "Welcome to Islami App", image: "assets/images/Intro_1.png"),
   CustomPageView(
     title: "Welcome to Islami",
     body: "We Are Very Excited To Have You In Our Community",
-    image: "assets/Intro_2.png",
+    image: "assets/images/Intro_2.png",
   ),
   CustomPageView(
     title: "Reading the Quran",
     body: "Read, and your Lord is the Most Generous",
-    image: "assets/Intro_3.png",
+    image: "assets/images/Intro_3.png",
   ),
   CustomPageView(
     title: "Bearish",
     body: "Praise the name of your Lord, the Most High",
-    image: "assets/Intro_4.png",
+    image: "assets/images/Intro_4.png",
   ),
   CustomPageView(
     title: "Holy Quran Radio",
     body:
         "You can listen to the Holy Quran Radio through the application for free and easily",
-    image: "assets/Intro_5.png",
+    image: "assets/images/Intro_5.png",
   ),
 ];

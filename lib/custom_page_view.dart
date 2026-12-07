@@ -12,7 +12,7 @@ class CustomPageView extends PageViewModel {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Image.asset("assets/Islami_img.png", height: 170.0),
+              Image.asset("assets/images/Islami_img.png", height: 170.0),
               Image.asset(image, height: 415.0),
             ],
           ),
